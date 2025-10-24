@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://ddsmpkuq7nbs8"]
+
+[ext_resource type="Script" uid="uid://dns5v1bixuspv" path="res://lib/HealthComponent.gd" id="1_xb7hg"]
+
+[node name="HealthComponent" type="ProgressBar"]
+offset_right = 57.0
+offset_bottom = 27.0
+script = ExtResource("1_xb7hg")
+
+[node name="IframeTimer" type="Timer" parent="."]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+process_mode = 3
+volume_db = 20.0
+
+[connection signal="timeout" from="IframeTimer" to="." method="_on_iframe_timer_timeout"]

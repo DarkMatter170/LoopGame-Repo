@@ -1,0 +1,273 @@
+[gd_scene load_steps=18 format=4 uid="uid://c8gowsafv5e1b"]
+
+[ext_resource type="Texture2D" uid="uid://c2tfupxso51a6" path="res://Assets/Sprites/brickBackground.png" id="1_j6t7e"]
+[ext_resource type="Script" uid="uid://b4jp2r2igbptf" path="res://lib/all_is_revealed.gd" id="1_k65vw"]
+[ext_resource type="Texture2D" uid="uid://dn2a4jwixone6" path="res://Assets/Sprites/brickNormal.png" id="2_ts1ms"]
+[ext_resource type="Texture2D" uid="uid://v7heiig5wnuy" path="res://Assets/Sprites/bricksUnraveledBackground.png" id="3_k65vw"]
+[ext_resource type="Texture2D" uid="uid://dlv78kb1a2fnm" path="res://Assets/Sprites/bricksUnraveledV2.png" id="4_6iets"]
+[ext_resource type="Texture2D" uid="uid://ir4ywutxmpq0" path="res://Assets/Sprites/PlayerSprite1.png" id="5_c04v4"]
+[ext_resource type="Texture2D" uid="uid://e1xxrny7de47" path="res://Assets/Sprites/slashv2.png" id="6_1xph6"]
+[ext_resource type="Texture2D" uid="uid://2ca7srvt2cl6" path="res://Assets/Sprites/bulletBlue.png" id="7_h2dr7"]
+[ext_resource type="Texture2D" uid="uid://cjrxetylfbm1k" path="res://Assets/Sprites/LifestealBar.png" id="8_ts1ms"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_usdn7"]
+texture = ExtResource("1_j6t7e")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2o1nr"]
+texture = ExtResource("2_ts1ms")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jyoh5"]
+texture = ExtResource("3_k65vw")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_73qqx"]
+texture = ExtResource("4_6iets")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_5pbcm"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_usdn7")
+sources/1 = SubResource("TileSetAtlasSource_2o1nr")
+sources/2 = SubResource("TileSetAtlasSource_jyoh5")
+sources/3 = SubResource("TileSetAtlasSource_73qqx")
+
+[sub_resource type="Animation" id="Animation_k65vw"]
+resource_name = "new_animation"
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect/Sprite2D3:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.21, 0.6, 0.8, 0.81, 1.2, 1.4, 1.41, 1.8, 2, 2.01),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1, 1), Vector2(1e-05, 1e-05), Vector2(1e-05, 1e-05), Vector2(1, 1), Vector2(1e-05, 1e-05), Vector2(1e-05, 1e-05), Vector2(1, 1), Vector2(1e-05, 1e-05), Vector2(1e-05, 1e-05), Vector2(1, 1), Vector2(1e-05, 1e-05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect/Sprite2D4:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1, 0.4, 0.5946, 1.3, 1.6, 1.7946),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(919, 469), Vector2(1204, 467), Vector2(1218, 465), Vector2(919, 469), Vector2(1204, 467), Vector2(1218, 465)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect/Sprite2D5:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.7, 1, 1.2, 1.9, 2.2, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(915, 465), Vector2(1207, 468), Vector2(1201, 467), Vector2(915, 465), Vector2(1207, 468), Vector2(1201, 467)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ColorRect/LifestealBar:value")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.7, 1.3, 1.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [0.0, 1.0, 2.0, 3.0, 0.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ColorRect/ProgressBar:value")
+tracks/4/interp = 0
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1.9),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [5.0, 6.0]
+}
+
+[sub_resource type="Animation" id="Animation_6iets"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect/Sprite2D3:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect/Sprite2D4:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(919, 469)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ColorRect/Sprite2D5:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(915, 465)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("ColorRect/LifestealBar:value")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [3.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ColorRect/ProgressBar:value")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [6.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_c04v4"]
+_data = {
+&"RESET": SubResource("Animation_6iets"),
+&"new_animation": SubResource("Animation_k65vw")
+}
+
+[node name="AllIsRevealed" type="Node2D"]
+script = ExtResource("1_k65vw")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1932.0
+offset_bottom = 1227.0
+color = Color(0.140447, 0.140447, 0.140447, 1)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="ColorRect"]
+position = Vector2(-425, 104)
+tile_map_data = PackedByteArray("AAAgAAwAAQAAAAAAAAAhAAwAAQAAAAAAAAAiAAwAAQAAAAAAAAAjAAwAAQAAAAAAAAAkAAwAAQAAAAAAAAAlAAwAAQAAAAAAAAAmAAwAAQAAAAAAAAAnAAwAAQAAAAAAAAAoAAwAAQAAAAAAAAApAAwAAQAAAAAAAAAqAAwAAQAAAAAAAAArAAwAAQAAAAAAAAAsAAwAAQAAAAAAAAAtAAwAAQAAAAAAAAAuAAwAAQAAAAAAAAAvAAwAAQAAAAAAAAAwAAwAAQAAAAAAAAAxAAwAAQAAAAAAAAAgAAUAAAAAAAAAAAAgAAYAAAAAAAAAAAAgAAcAAAAAAAAAAAAgAAgAAAAAAAAAAAAgAAkAAAAAAAAAAAAgAAoAAAAAAAAAAAAgAAsAAAAAAAAAAAAhAAUAAAAAAAAAAAAhAAYAAAAAAAAAAAAhAAcAAAAAAAAAAAAhAAgAAAAAAAAAAAAhAAkAAAAAAAAAAAAhAAoAAAAAAAAAAAAhAAsAAAAAAAAAAAAiAAUAAAAAAAAAAAAiAAYAAAAAAAAAAAAiAAcAAAAAAAAAAAAiAAgAAAAAAAAAAAAiAAkAAAAAAAAAAAAiAAoAAAAAAAAAAAAiAAsAAAAAAAAAAAAjAAUAAAAAAAAAAAAjAAYAAAAAAAAAAAAjAAcAAAAAAAAAAAAjAAgAAAAAAAAAAAAjAAkAAAAAAAAAAAAjAAoAAAAAAAAAAAAjAAsAAAAAAAAAAAAkAAUAAAAAAAAAAAAkAAYAAAAAAAAAAAAkAAcAAAAAAAAAAAAkAAgAAAAAAAAAAAAkAAkAAAAAAAAAAAAkAAoAAAAAAAAAAAAkAAsAAAAAAAAAAAAlAAUAAAAAAAAAAAAlAAYAAAAAAAAAAAAlAAcAAAAAAAAAAAAlAAgAAAAAAAAAAAAlAAkAAAAAAAAAAAAlAAoAAAAAAAAAAAAlAAsAAAAAAAAAAAAmAAUAAAAAAAAAAAAmAAYAAAAAAAAAAAAmAAcAAAAAAAAAAAAmAAgAAAAAAAAAAAAmAAkAAAAAAAAAAAAmAAoAAAAAAAAAAAAmAAsAAAAAAAAAAAAnAAUAAAAAAAAAAAAnAAYAAAAAAAAAAAAnAAcAAAAAAAAAAAAnAAgAAAAAAAAAAAAnAAkAAAAAAAAAAAAnAAoAAAAAAAAAAAAnAAsAAAAAAAAAAAAoAAUAAAAAAAAAAAAoAAYAAAAAAAAAAAAoAAcAAAAAAAAAAAAoAAgAAAAAAAAAAAAoAAkAAAAAAAAAAAAoAAoAAAAAAAAAAAAoAAsAAAAAAAAAAAApAAUAAAAAAAAAAAApAAYAAAAAAAAAAAApAAcAAAAAAAAAAAApAAgAAAAAAAAAAAApAAkAAAAAAAAAAAApAAoAAAAAAAAAAAApAAsAAAAAAAAAAAAqAAUAAAAAAAAAAAAqAAYAAAAAAAAAAAAqAAcAAAAAAAAAAAAqAAgAAAAAAAAAAAAqAAkAAAAAAAAAAAAqAAoAAAAAAAAAAAAqAAsAAAAAAAAAAAArAAUAAAAAAAAAAAArAAYAAAAAAAAAAAArAAcAAAAAAAAAAAArAAgAAAAAAAAAAAArAAkAAAAAAAAAAAArAAoAAAAAAAAAAAArAAsAAAAAAAAAAAAsAAUAAAAAAAAAAAAsAAYAAAAAAAAAAAAsAAcAAAAAAAAAAAAsAAgAAAAAAAAAAAAsAAkAAAAAAAAAAAAsAAoAAAAAAAAAAAAsAAsAAAAAAAAAAAAtAAUAAAAAAAAAAAAtAAYAAAAAAAAAAAAtAAcAAAAAAAAAAAAtAAgAAAAAAAAAAAAtAAkAAAAAAAAAAAAtAAoAAAAAAAAAAAAtAAsAAAAAAAAAAAAuAAUAAAAAAAAAAAAuAAYAAAAAAAAAAAAuAAcAAAAAAAAAAAAuAAgAAAAAAAAAAAAuAAkAAAAAAAAAAAAuAAoAAAAAAAAAAAAuAAsAAAAAAAAAAAAvAAUAAAAAAAAAAAAvAAYAAAAAAAAAAAAvAAcAAAAAAAAAAAAvAAgAAAAAAAAAAAAvAAkAAAAAAAAAAAAvAAoAAAAAAAAAAAAvAAsAAAAAAAAAAAAwAAUAAAAAAAAAAAAwAAYAAAAAAAAAAAAwAAcAAAAAAAAAAAAwAAgAAAAAAAAAAAAwAAkAAAAAAAAAAAAwAAoAAAAAAAAAAAAwAAsAAAAAAAAAAAAxAAUAAAAAAAAAAAAxAAYAAAAAAAAAAAAxAAcAAAAAAAAAAAAxAAgAAAAAAAAAAAAxAAkAAAAAAAAAAAAxAAoAAAAAAAAAAAAxAAsAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_5pbcm")
+
+[node name="Sprite2D2" type="Sprite2D" parent="ColorRect"]
+position = Vector2(841, 454)
+texture = ExtResource("5_c04v4")
+
+[node name="Sprite2D3" type="Sprite2D" parent="ColorRect"]
+position = Vector2(893, 439)
+scale = Vector2(1e-05, 1e-05)
+texture = ExtResource("6_1xph6")
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="ColorRect"]
+offset_left = 670.0
+offset_top = 532.0
+offset_right = 1101.0
+offset_bottom = 613.0
+bbcode_enabled = true
+text = "[font_size=26]Deflecting projectiles now allows you to regenerate health.
+"
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="ColorRect"]
+offset_left = 705.0
+offset_top = 223.0
+offset_right = 1136.0
+offset_bottom = 304.0
+bbcode_enabled = true
+text = "[font_size=26]Obtained the Lifesteal Blade.
+"
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="ColorRect"]
+offset_left = 586.0
+offset_top = 732.0
+offset_right = 1162.0
+offset_bottom = 811.0
+bbcode_enabled = true
+text = "[font_size=26]The world's true nature has been revealed. Seek the Eye once more to claim your throne.
+"
+
+[node name="Sprite2D4" type="Sprite2D" parent="ColorRect"]
+position = Vector2(919, 469)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("7_h2dr7")
+
+[node name="Sprite2D5" type="Sprite2D" parent="ColorRect"]
+position = Vector2(915, 465)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("7_h2dr7")
+
+[node name="ColorRect" type="ColorRect" parent="ColorRect"]
+layout_mode = 0
+offset_left = 1175.0
+offset_top = 433.0
+offset_right = 1301.0
+offset_bottom = 524.0
+color = Color(0.140447, 0.140447, 0.140447, 1)
+
+[node name="LifestealBar" type="TextureProgressBar" parent="ColorRect"]
+offset_left = 815.979
+offset_top = 414.253
+offset_right = 875.979
+offset_bottom = 430.253
+max_value = 4.0
+value = 3.0
+texture_progress = ExtResource("8_ts1ms")
+
+[node name="ProgressBar" type="ProgressBar" parent="ColorRect"]
+layout_mode = 0
+offset_left = 808.0
+offset_top = 385.0
+offset_right = 880.0
+offset_bottom = 412.0
+max_value = 8.0
+value = 6.0
+
+[node name="Button" type="Button" parent="ColorRect"]
+layout_mode = 0
+offset_left = 843.0
+offset_top = 998.0
+offset_right = 887.0
+offset_bottom = 1028.0
+text = "OK"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_c04v4")
+}
+autoplay = "new_animation"
+
+[connection signal="pressed" from="ColorRect/Button" to="." method="_on_button_pressed"]

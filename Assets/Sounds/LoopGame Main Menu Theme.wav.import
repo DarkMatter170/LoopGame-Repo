@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dq01i3m3y8tor"
+path="res://.godot/imported/LoopGame Main Menu Theme.wav-3d5faa55e65dbcb46653b070ef8b9fa7.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/LoopGame Main Menu Theme.wav"
+dest_files=["res://.godot/imported/LoopGame Main Menu Theme.wav-3d5faa55e65dbcb46653b070ef8b9fa7.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

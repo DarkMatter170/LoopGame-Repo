@@ -1,0 +1,101 @@
+[gd_scene load_steps=13 format=3 uid="uid://csxal6gka1chm"]
+
+[ext_resource type="Script" uid="uid://c2nrmn6inl467" path="res://Characters/Bosses/boss_1_unraveled.gd" id="1_s6phs"]
+[ext_resource type="Texture2D" uid="uid://wuawwv0aarlw" path="res://Assets/Sprites/Boss1Flash.png" id="2_akyhc"]
+[ext_resource type="Texture2D" uid="uid://dsochbqshtju" path="res://Assets/Sprites/Boss1BaseIdle.png" id="2_b3ldr"]
+[ext_resource type="Texture2D" uid="uid://dm25v8ik43gug" path="res://Assets/Sprites/Boss1Unraveled.png" id="3_4o42w"]
+[ext_resource type="Script" uid="uid://b8gpyi7qv5gao" path="res://Characters/Bosses/Boss1UnraveledBulletMaker.gd" id="4_s6phs"]
+[ext_resource type="Script" uid="uid://qra0urx4rmny" path="res://Characters/Bosses/boss_death_animation.gd" id="5_42n0v"]
+[ext_resource type="PackedScene" uid="uid://ddsmpkuq7nbs8" path="res://lib/health_component.tscn" id="5_akyhc"]
+[ext_resource type="AudioStream" uid="uid://b3cjsovny2eo8" path="res://Assets/Sounds/BossDeath1.wav" id="6_4q580"]
+[ext_resource type="Texture2D" uid="uid://ctcgokleq3krt" path="res://Assets/Particles/BaseBossDeathParticle.png" id="7_webo1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nxcny"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_akyhc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_4o42w")
+}],
+"loop": true,
+"name": &"death_flash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_b3ldr")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_4o42w")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="Curve" id="Curve_qcjwn"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.545455, 0.764045), 0.0, 0.0, 0, 0, Vector2(1, 0.382023), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_nxcny"]
+radius = 15.0
+height = 96.0
+
+[node name="Boss1Unraveled" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_s6phs")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+process_mode = 3
+sprite_frames = SubResource("SpriteFrames_nxcny")
+animation = &"new_animation"
+script = ExtResource("5_42n0v")
+deathSound = ExtResource("6_4q580")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="AnimatedSprite2D"]
+visible = false
+show_behind_parent = true
+amount = 100
+texture = ExtResource("7_webo1")
+lifetime = 0.41
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 474.75
+initial_velocity_max = 535.36
+scale_amount_curve = SubResource("Curve_qcjwn")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="AnimatedSprite2D"]
+volume_db = 20.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3, -3)
+shape = SubResource("CapsuleShape2D_nxcny")
+
+[node name="BulletManager" type="Node2D" parent="." node_paths=PackedStringArray("parent")]
+script = ExtResource("4_s6phs")
+parent = NodePath("..")
+
+[node name="HealthComponent" parent="." instance=ExtResource("5_akyhc")]
+offset_left = -20.0
+offset_top = -83.0
+offset_right = 27.0
+offset_bottom = -56.0
+max_value = 15.0
+iframe_time = 0.0
+
+[node name="MoveTimer" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+autostart = true
+
+[connection signal="pattern_complete" from="BulletManager" to="." method="_on_node_2d_pattern_complete"]
+[connection signal="hp_empty" from="HealthComponent" to="." method="_on_health_component_hp_empty"]
+[connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]

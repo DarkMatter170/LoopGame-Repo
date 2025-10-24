@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dmycuu0vyjn0j"]
+
+[ext_resource type="Script" uid="uid://cfmm5tysiabf8" path="res://Projectiles/bullet_maker.gd" id="1_mofl7"]
+
+[node name="BulletMaker" type="Node2D"]
+script = ExtResource("1_mofl7")

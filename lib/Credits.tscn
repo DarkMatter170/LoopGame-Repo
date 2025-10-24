@@ -1,0 +1,32 @@
+[gd_scene load_steps=2 format=3 uid="uid://cfegjle32okgk"]
+
+[ext_resource type="Script" uid="uid://dog44q1icpbj8" path="res://lib/credits.gd" id="1_pjh1b"]
+
+[node name="Credits" type="Node2D"]
+script = ExtResource("1_pjh1b")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1932.0
+offset_bottom = 1227.0
+color = Color(0.140447, 0.140447, 0.140447, 1)
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="ColorRect"]
+layout_mode = 0
+offset_left = 488.0
+offset_top = 473.0
+offset_right = 1536.0
+offset_bottom = 657.0
+bbcode_enabled = true
+text = "[font_size=26] All content in this game (code, SFX, music, art) was made by AbyssalDarkMatter.
+Thank you for playing."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+offset_left = 969.0
+offset_top = 924.0
+offset_right = 1032.0
+offset_bottom = 978.0
+text = "OK"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

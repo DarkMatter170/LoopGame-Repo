@@ -1,0 +1,124 @@
+[gd_scene load_steps=14 format=3 uid="uid://dv1r3qfaqisfv"]
+
+[ext_resource type="Script" uid="uid://d4ngn87dabj0q" path="res://Characters/Bosses/boss_2_unraveled.gd" id="1_x5y61"]
+[ext_resource type="Texture2D" uid="uid://cf57ynymmr8d2" path="res://Assets/Sprites/Boss2Unraveled.png" id="2_6laf5"]
+[ext_resource type="Texture2D" uid="uid://3v82dh32anau" path="res://Assets/Sprites/Boss2Flash.png" id="2_spbib"]
+[ext_resource type="PackedScene" uid="uid://ddsmpkuq7nbs8" path="res://lib/health_component.tscn" id="3_spbib"]
+[ext_resource type="Texture2D" uid="uid://ctcgokleq3krt" path="res://Assets/Particles/BaseBossDeathParticle.png" id="4_4k4yc"]
+[ext_resource type="Script" uid="uid://qra0urx4rmny" path="res://Characters/Bosses/boss_death_animation.gd" id="4_u57yv"]
+[ext_resource type="Script" uid="uid://4redkjglp1ik" path="res://Characters/Bosses/Boss2Unraveled_limb_manager.gd" id="4_x5y61"]
+[ext_resource type="AudioStream" uid="uid://b3cjsovny2eo8" path="res://Assets/Sounds/BossDeath1.wav" id="5_nsy68"]
+[ext_resource type="Script" uid="uid://507b1efrqlar" path="res://Characters/Bosses/Boss2Unraveledcenter_bullet_manager.gd" id="5_x5y61"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dglsb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_spbib")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_6laf5")
+}],
+"loop": true,
+"name": &"death_flash",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_6laf5")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Curve" id="Curve_u57yv"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.545455, 0.764045), 0.0, 0.0, 0, 0, Vector2(1, 0.382023), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ut50l"]
+radius = 45.0
+height = 124.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5tay5"]
+radius = 21.0
+height = 60.0
+
+[node name="Boss2Unraveled" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_x5y61")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+process_mode = 3
+sprite_frames = SubResource("SpriteFrames_dglsb")
+script = ExtResource("4_u57yv")
+deathSound = ExtResource("5_nsy68")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="AnimatedSprite2D"]
+visible = false
+show_behind_parent = true
+amount = 100
+texture = ExtResource("4_4k4yc")
+lifetime = 0.41
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 474.75
+initial_velocity_max = 535.36
+scale_amount_curve = SubResource("Curve_u57yv")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="AnimatedSprite2D"]
+volume_db = 20.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -16)
+shape = SubResource("CapsuleShape2D_ut50l")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(-2, 65)
+shape = SubResource("CapsuleShape2D_5tay5")
+
+[node name="HealthComponent" parent="." node_paths=PackedStringArray("character") instance=ExtResource("3_spbib")]
+offset_left = -27.0
+offset_top = -108.0
+offset_right = 30.0
+offset_bottom = -81.0
+max_value = 20.0
+character = NodePath("../AnimatedSprite2D")
+iframe_time = 0.0
+modColor = Color(0.803922, 0, 0, 1)
+
+[node name="LimbBulletManagers" type="Node2D" parent="."]
+
+[node name="LimbManager1" type="Node2D" parent="LimbBulletManagers" node_paths=PackedStringArray("parent")]
+position = Vector2(-81.6286, -79.1229)
+script = ExtResource("4_x5y61")
+parent = NodePath("../..")
+
+[node name="LimbManager2" type="Node2D" parent="LimbBulletManagers" node_paths=PackedStringArray("parent")]
+position = Vector2(65.9023, 82.7513)
+script = ExtResource("4_x5y61")
+parent = NodePath("../..")
+
+[node name="LimbManager3" type="Node2D" parent="LimbBulletManagers" node_paths=PackedStringArray("parent")]
+position = Vector2(-79.5796, 77.9702)
+script = ExtResource("4_x5y61")
+parent = NodePath("../..")
+
+[node name="LimbManager4" type="Node2D" parent="LimbBulletManagers" node_paths=PackedStringArray("parent")]
+position = Vector2(83.6606, -77.0738)
+script = ExtResource("4_x5y61")
+parent = NodePath("../..")
+
+[node name="CenterBulletManager" type="Node2D" parent="." node_paths=PackedStringArray("parent")]
+position = Vector2(-1.34676, -15.6451)
+script = ExtResource("5_x5y61")
+parent = NodePath("..")
+
+[node name="MoveTimer" type="Timer" parent="."]
+wait_time = 4.0
+
+[connection signal="hp_empty" from="HealthComponent" to="." method="_on_health_component_hp_empty"]
+[connection signal="pattern_complete" from="LimbBulletManagers/LimbManager1" to="." method="_on_pattern_complete"]
+[connection signal="pattern_complete" from="CenterBulletManager" to="." method="_on_pattern_complete"]
+[connection signal="timeout" from="MoveTimer" to="." method="_on_move_timer_timeout"]
